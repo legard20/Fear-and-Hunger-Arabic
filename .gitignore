@@ -1,0 +1,37 @@
+# Build & packaging outputs
+build/
+dist/
+*.egg-info/
+assets/payload.zip
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+.venv_build/
+env/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Binaries & installers (ship via GitHub Releases, never inside git)
+*.exe
+
+# Backups & local test artifacts
+backup/
+backup_*/
+*_backup/
+FH_Arabic_Backup/
+test_screenshots/
+tmp/
+temp/

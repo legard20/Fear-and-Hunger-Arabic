@@ -1,0 +1,22 @@
+Arabic Font License Notices (bundled in www/fonts/)
+====================================================
+Note: No standalone OFL.txt files were present alongside the local font copies.
+The metadata below is extracted directly from each font file's OpenType `name` table.
+
+1. NotoNaskhArabic-Regular.ttf
+   - Family: Noto Naskh Arabic
+   - Copyright: Copyright 2019-2021 Google LLC. All Rights Reserved.
+   - Designer: Monotype Design Team, David Williams, Mohamad Dakak and Nizar Qandah
+   - License: SIL Open Font License, Version 1.1
+   - License URL: http://scripts.sil.org/OFL
+
+2. Amiri-Regular.ttf
+   - Family: Amiri
+   - Copyright: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+   - Designer: Khaled Hosny
+   - License: SIL Open Font License, Version 1.1
+   - License URL: https://openfontlicense.org
+
+Note on original game fonts:
+- `gamefont.css` references `Eczar-Regular.ttf`, which is NOT redistributed in this mod.
+  It is already included in the original Fear & Hunger installation (`www/fonts/Eczar-Regular.ttf`).
