@@ -2,38 +2,42 @@
 
 All notable changes to **Fear & Hunger Arabic Translation & Patcher** are documented in this file.
 
+## [v1.0.1] - 2026-12-23
+
+### العربية
+- تنظيف بلجن `FH_ArabicRTL.js` من بقايا التطوير:
+  - ضبط `TestMode` على `false` افتراضياً.
+  - حذف مشهد الاختبار `F8` وكود التقاط الصور التلقائي (`auto-capture`) وكتابة `debug.log` و`capture_log.json`.
+  - تحديث وصف الهيدر وحذف `v0.1 Proof-of-concept`.
+- تصحيح رقم النسخة المدعومة في المثبّت (`core.py`) والتوثيق من `1.2.1` إلى **`1.4.1`** (مطابق للنسخة الفعلية التي تم الاختبار عليها).
+- إعادة بناء `FH_Arabic_Patcher.exe` **بدون UPX** لتفادي أي إنذارات كاذبة من برامج الحماية (خصوصاً قبل النشر على Nexus Mods).
+- فصل ملاحظات الطرف الثالث عن ملف `LICENSE` (الذي أصبح نص MIT صافياً) ونقلها إلى `THIRD-PARTY-NOTICES.md`.
+- إضافة `test_patcher.py` لاختبار التركيب والإزالة والتحقق من البصمات وحفظ المودات الأخرى على مجلد لعبة وهمي.
+- تحديث `README.md` و`NEXUS.md` بإفصاح **AI Usage**، وتصحيح وصف ملفات التعريب، وإضافة ملاحظات التركيب العملي (SmartScreen، Vortex/MO2، المساحة المطلوبة، `FH_Arabic_Backup`)، واستكمال النسخة الإنجليزية.
+
+### English
+- Cleaned development leftovers from `FH_ArabicRTL.js`:
+  - Changed `TestMode` default to `false`.
+  - Removed the `F8` test scene, `auto-capture` screenshot code, `debug.log`, and `capture_log.json` writers.
+  - Updated header metadata and removed `v0.1 Proof-of-concept`.
+- Fixed the supported game build label in `core.py` and docs from `1.2.1` to **`1.4.1`** (matching the actually tested build).
+- Rebuilt `FH_Arabic_Patcher.exe` **without UPX** to minimize antivirus false positives (especially for Nexus Mods distribution).
+- Kept `LICENSE` as pure MIT license text and moved third-party notices to `THIRD-PARTY-NOTICES.md`.
+- Added `test_patcher.py` to test install, idempotency, mod/CRLF preservation, guards, and byte-identical rollback using a synthetic fake game folder.
+- Updated `README.md` and `NEXUS.md` with an **AI Usage** disclosure, accurate asset wording, practical install notes (SmartScreen, Vortex/MO2, disk space, `FH_Arabic_Backup`), and full English README parity.
+
 ## [v1.0.0] - 2026-12-23
 
 ### العربية
 - أول إصدار رسمي للتعريب العربي الكامل غير التدميري للعبة **Fear & Hunger** (لا يلمس ملفات `www/data` أو `www/img` الأصلية).
 - ترجمة شاملة للحوارات، الخرائط، المهارات، العناصر، الدروع، الأسلحة، الأعداء، الأحداث المشتركة، والقوائم (158 ملف JSON في `www/data_ar/`).
-- تعريب الصور والخلفيات واللوحات داخل اللعبة (71 صورة في `www/img_ar/`).
-- إضافة بلجن `FH_ArabicRTL.js` لدعم:
-  - الكتابة من اليمين إلى اليسار (RTL) وتشكيل الحروف العربية السياقي وإصلاح تنسيق القوائم والنوافذ.
-  - لوحة مفاتيح عربية مدمجة لإدخال الأسماء مع زر **`صفحة`** للتبديل إلى الحروف اللاتينية (مفيد لأوامر `Empty Scroll`).
-  - خيار تبديل اللغة (**العربية / English**) من شاشة البداية ← الخيارات ← اللغة (مقفول أثناء اللعب لحماية الحفظ).
-- إرفاق خطي **Noto Naskh Arabic** (افتراضي) و**Amiri** (اختياري) برخصة SIL Open Font License 1.1.
-- مثبّت رسومي مستقل `FH_Arabic_Patcher.exe` بواجهة عربية فقط وبدون نافذة `cmd`:
-  - التحقق الصارم من بصمات SHA-256 لملفي `Game.exe` و`www/data/System.json` قبل التعديل.
-  - إنشاء نسخة احتياطية وسجل `install_manifest.json` داخل `FH_Arabic_Backup\`.
-  - دعم التركيب غير التدميري مع الحفاظ على المودات الأخرى في `plugins.js` واستكمال التركيب الجزئي بدون تكرار.
-  - منع التركيب أو الإزالة أثناء تشغيل `Game.exe`.
-  - إزالة آمنة تستعيد الملفات الأصلية مطابقة بايت ببايت بعد التحقق من البصمات.
-  - بناء خفيف (~30.9 MB) باستخدام `PySide6-Essentials` وتقليم إضافات Qt6 غير المستخدمة مع `UPX 5.3.1`.
+- تعريب 71 صورة وخلفية تحمل نصوصاً داخل اللعبة (`www/img_ar/`).
+- بلجن `FH_ArabicRTL.js` لدعم RTL وتشكيل الحروف، ولوحة مفاتيح عربية لإدخال الأسماء (مع زر **`صفحة`** لأوامر `Empty Scroll`)، ومبدّل لغة (**العربية / English**) من شاشة البداية.
+- مثبّت رسومي مستقل `FH_Arabic_Patcher.exe` بواجهة عربية فقط بدون نافذة `cmd`، مع نسخة احتياطية وسجل `install_manifest.json` داخل `FH_Arabic_Backup\`.
 
 ### English
 - Initial release of the non-destructive Arabic localization mod for **Fear & Hunger** (original `www/data` and `www/img` remain untouched).
 - Full Arabic localization covering dialogues, maps, skills, items, armors, weapons, enemies, common events, and menus (158 JSON files under `www/data_ar/`).
-- Localized in-game graphics, pictures, system images, and parallaxes (71 images under `www/img_ar/`).
-- Custom `FH_ArabicRTL.js` plugin providing:
-  - Contextual Arabic shaping, full RTL layout, and UI alignment fixes.
-  - Built-in Arabic Name Input keyboard with a **`صفحة`** toggle to switch to Latin letters and symbols (handy for `Empty Scroll` commands).
-  - Runtime **Arabic / English** language switcher under Title Screen → Options → Language (locked in-game to protect unsaved progress).
-- Bundled **Noto Naskh Arabic** (default) and **Amiri** (optional) fonts under the SIL Open Font License 1.1.
-- Standalone windowed GUI installer `FH_Arabic_Patcher.exe` (Arabic-only UI, zero console/cmd window):
-  - Strict SHA-256 build verification of `Game.exe` and `www/data/System.json`.
-  - Automatic verified backup and privacy-clean `install_manifest.json` stored in `FH_Arabic_Backup\`.
-  - Non-destructive `plugins.js` patching (preserves existing third-party mods and completes partial installs without duplicates).
-  - Running-game guard blocking install/remove while `Game.exe` is active.
-  - Hash-verified byte-for-byte rollback on uninstall.
-  - Minimized single-file build (~30.9 MB) using `PySide6-Essentials`, pruned Qt6 plugins, and `UPX 5.3.1`.
+- 71 localized text-bearing images under `www/img_ar/`.
+- `FH_ArabicRTL.js` plugin for contextual Arabic shaping, RTL layout, Arabic Name Input keyboard (with **`صفحة`** toggle for `Empty Scroll`), and runtime Arabic/English switcher from the title screen.
+- Standalone windowed GUI installer `FH_Arabic_Patcher.exe` (Arabic-only UI, no console window) with verified backup & rollback inside `FH_Arabic_Backup\`.

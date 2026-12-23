@@ -1,4 +1,4 @@
-"""Build standalone, minimized FH_Arabic_Patcher.exe from source.
+"""Build standalone, minimized FH_Arabic_Patcher.exe from source (without UPX).
 
 Automatically packages payload/ into assets/payload.zip (gitignored) and invokes
 PyInstaller using FH_Arabic_Patcher.spec.
@@ -6,7 +6,6 @@ PyInstaller using FH_Arabic_Patcher.spec.
 
 from __future__ import annotations
 
-import shutil
 import subprocess
 import sys
 import zipfile
@@ -21,13 +20,6 @@ def _build_payload_zip(payload_dir: Path, out_zip: Path) -> None:
         for file_path in sorted(p for p in payload_dir.rglob("*") if p.is_file()):
             arcname = file_path.relative_to(payload_dir).as_posix()
             zf.write(file_path, arcname=arcname)
-
-
-def _find_upx_dir() -> str | None:
-    upx = shutil.which("upx")
-    if upx:
-        return str(Path(upx).resolve().parent)
-    return None
 
 
 def main() -> int:
@@ -50,11 +42,8 @@ def main() -> int:
         str(here / "dist"),
         "--workpath",
         str(here / "build"),
+        str(spec),
     ]
-    upx_dir = _find_upx_dir()
-    if upx_dir:
-        cmd.extend(["--upx-dir", upx_dir])
-    cmd.append(str(spec))
 
     print("Running:", " ".join(cmd))
     res = subprocess.run(cmd)

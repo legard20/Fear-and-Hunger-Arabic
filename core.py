@@ -26,8 +26,8 @@ PLUGIN_NAME = "FH_ArabicRTL"
 # Supported original build verification hashes (strict uppercase SHA-256)
 SUPPORTED_BUILDS = [
     {
-        "label_ar": "النسخة المدعومة (Fear & Hunger 1.2.1 / MV 1.6.0)",
-        "label_en": "Supported build (Fear & Hunger 1.2.1 / MV 1.6.0)",
+        "label_ar": "النسخة المدعومة (Fear & Hunger 1.4.1 / RPG Maker MV 1.6.0)",
+        "label_en": "Supported build (Fear & Hunger 1.4.1 / RPG Maker MV 1.6.0)",
         "game_exe_sha256": "487BD28F3D0B43ED9827BA519D6D113C4F31059BD62B4492DA586C7BC82A9474",
         "system_json_sha256": "1DC56B7B5316EF3B66C493560214BE917414B4D14B1AD8EE74CB4FE0B054FD8A",
     }
@@ -40,7 +40,7 @@ VANILLA_PLUGIN_COUNT = 57
 FH_PLUGIN_ENTRY = {
     "name": "FH_ArabicRTL",
     "status": True,
-    "description": "v0.3 Arabic RTL, Contextual Shaping & Layout Fixes for Fear & Hunger",
+    "description": "v1.0 Arabic RTL, Contextual Shaping, Arabic Name Input & AR/EN Switcher for Fear & Hunger",
     "parameters": {
         "FontChoice": "Noto",
         "TestMode": "false",
